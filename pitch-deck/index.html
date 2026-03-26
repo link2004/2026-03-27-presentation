@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Let - Pitch Deck</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+    cursor: none;
+  }
+
+  .slide {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 80px;
+    position: relative;
+  }
+
+  .slide.active { display: flex; }
+
+  /* Typography */
+  .hero-text {
+    font-size: 128px;
+    font-weight: 900;
+    letter-spacing: -3px;
+    line-height: 1.05;
+    text-align: center;
+  }
+
+  .subtitle {
+    font-size: 42px;
+    font-weight: 300;
+    color: #999;
+    margin-top: 24px;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  .large-number {
+    font-size: 280px;
+    font-weight: 900;
+    letter-spacing: -8px;
+    line-height: 1;
+  }
+
+  .medium-text {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    letter-spacing: -1px;
+  }
+
+  .body-text {
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: center;
+    color: #ccc;
+  }
+
+  .small-text {
+    font-size: 32px;
+    font-weight: 300;
+    color: #888;
+    text-align: center;
+  }
+
+  .accent { color: #F5A623; }
+  .dim { color: #555; }
+
+  /* Slide 1 - Title */
+  .title-slide .logo {
+    font-size: 160px;
+    font-weight: 900;
+    letter-spacing: -4px;
+    margin-bottom: 16px;
+  }
+
+  .title-slide .tagline {
+    font-size: 36px;
+    font-weight: 300;
+    color: #999;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 60px;
+  }
+
+  .title-slide .founder {
+    font-size: 30px;
+    font-weight: 400;
+    color: #666;
+  }
+
+  /* Slide 5 - Comparison */
+  .comparison {
+    display: flex;
+    gap: 120px;
+    align-items: flex-start;
+  }
+
+  .comparison .side {
+    flex: 1;
+    text-align: center;
+  }
+
+  .comparison .side-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+  }
+
+  .comparison .side-title.accent-title {
+    color: #F5A623;
+  }
+
+  .comparison ul {
+    list-style: none;
+    text-align: left;
+  }
+
+  .comparison ul li {
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 2;
+    color: #666;
+  }
+
+  .comparison .side:last-child ul li {
+    color: #fff;
+  }
+
+  .divider-line {
+    width: 1px;
+    height: 300px;
+    background: #333;
+    align-self: center;
+  }
+
+  /* Bullet list */
+  .bullet-list {
+    list-style: none;
+    text-align: left;
+  }
+
+  .bullet-list li {
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 2.2;
+    color: #ccc;
+  }
+
+  .bullet-list li::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #F5A623;
+    border-radius: 50%;
+    margin-right: 20px;
+    vertical-align: middle;
+  }
+
+  /* Vision layers */
+  .vision-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 900px;
+  }
+
+  .vision-layer {
+    padding: 36px 48px;
+    text-align: center;
+    font-size: 36px;
+    font-weight: 600;
+    border: 1px solid #333;
+  }
+
+  .vision-layer.top {
+    background: rgba(245, 166, 35, 0.1);
+    border-color: #F5A623;
+    color: #F5A623;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .vision-layer.mid {
+    background: rgba(255,255,255,0.03);
+    color: #999;
+  }
+
+  .vision-layer.bottom {
+    background: rgba(255,255,255,0.02);
+    color: #666;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .vision-label {
+    font-size: 24px;
+    font-weight: 300;
+    color: #555;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 30px;
+  }
+
+  /* Team */
+  .team-grid {
+    display: flex;
+    gap: 80px;
+    justify-content: center;
+  }
+
+  .team-member {
+    text-align: center;
+  }
+
+  .team-avatar {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: #222;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: 700;
+    color: #555;
+  }
+
+  .team-name {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .team-role {
+    font-size: 24px;
+    color: #888;
+    font-weight: 300;
+  }
+
+  .team-why {
+    font-size: 20px;
+    color: #555;
+    margin-top: 12px;
+    max-width: 220px;
+    line-height: 1.5;
+  }
+
+  /* Demo slides - iPhone mockups */
+  .demo-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .iphone {
+    width: 260px;
+    height: 520px;
+    background: #111;
+    border-radius: 36px;
+    border: 3px solid #333;
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .iphone .notch {
+    width: 100px;
+    height: 28px;
+    background: #000;
+    border-radius: 0 0 16px 16px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+  }
+
+  .iphone .screen {
+    width: 100%;
+    height: 100%;
+    background: #0a0a0a;
+    border-radius: 24px;
+    padding: 40px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .screen-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .iphone-label {
+    font-size: 16px;
+    font-weight: 400;
+    color: #888;
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  /* Character generation screen */
+  .char-gen .avatar-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #F5A623, #E8832A);
+    margin: 12px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+  }
+
+  .char-gen .gen-text {
+    font-size: 11px;
+    color: #888;
+    text-align: center;
+    margin-top: 8px;
+    line-height: 1.6;
+  }
+
+  .char-gen .gen-bar {
+    height: 4px;
+    background: #222;
+    border-radius: 2px;
+    margin-top: 12px;
+    overflow: hidden;
+  }
+
+  .char-gen .gen-bar-fill {
+    height: 100%;
+    width: 72%;
+    background: linear-gradient(90deg, #F5A623, #E8832A);
+    border-radius: 2px;
+  }
+
+  .char-gen .trait-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+    justify-content: center;
+  }
+
+  .char-gen .tag {
+    font-size: 9px;
+    padding: 4px 10px;
+    background: rgba(245,166,35,0.15);
+    color: #F5A623;
+    border-radius: 12px;
+    font-weight: 500;
+  }
+
+  /* Self analysis screen */
+  .self-analysis .radar-placeholder {
+    width: 140px;
+    height: 140px;
+    margin: 8px auto;
+    position: relative;
+  }
+
+  .radar-ring {
+    position: absolute;
+    border: 1px solid #222;
+    border-radius: 50%;
+  }
+
+  .radar-ring:nth-child(1) { width: 140px; height: 140px; top: 0; left: 0; }
+  .radar-ring:nth-child(2) { width: 100px; height: 100px; top: 20px; left: 20px; }
+  .radar-ring:nth-child(3) { width: 60px; height: 60px; top: 40px; left: 40px; }
+
+  .radar-shape {
+    position: absolute;
+    top: 15px; left: 15px;
+    width: 110px; height: 110px;
+    clip-path: polygon(50% 5%, 85% 30%, 80% 75%, 25% 80%, 10% 35%);
+    background: rgba(245,166,35,0.2);
+    border: 1px solid rgba(245,166,35,0.5);
+  }
+
+  .self-analysis .stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #888;
+    padding: 6px 0;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .self-analysis .stat-val {
+    color: #F5A623;
+    font-weight: 600;
+  }
+
+  /* Friends list screen */
+  .friends-screen .friend-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    background: #161616;
+    border-radius: 10px;
+    margin-bottom: 6px;
+  }
+
+  .friend-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .friend-info {
+    flex: 1;
+  }
+
+  .friend-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .friend-compat {
+    font-size: 9px;
+    color: #888;
+  }
+
+  .friend-score {
+    font-size: 12px;
+    font-weight: 700;
+    color: #F5A623;
+  }
+
+  /* Chat screen */
+  .chat-screen .messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  .chat-bubble {
+    max-width: 80%;
+    padding: 8px 12px;
+    border-radius: 14px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .chat-bubble.user {
+    background: #F5A623;
+    color: #000;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    font-weight: 500;
+  }
+
+  .chat-bubble.ai {
+    background: #222;
+    color: #ddd;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+
+  .chat-input {
+    margin-top: auto;
+    padding: 8px 12px;
+    background: #1a1a1a;
+    border-radius: 20px;
+    font-size: 10px;
+    color: #555;
+  }
+
+  /* Compatibility screen */
+  .compat-screen .compat-header {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .compat-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  .compat-heart {
+    font-size: 20px;
+    color: #F5A623;
+  }
+
+  .compat-score-big {
+    font-size: 48px;
+    font-weight: 900;
+    color: #F5A623;
+    text-align: center;
+    margin: 4px 0;
+  }
+
+  .compat-label-small {
+    font-size: 10px;
+    color: #666;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .compat-bar-section {
+    margin-bottom: 8px;
+  }
+
+  .compat-bar-label {
+    font-size: 9px;
+    color: #888;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .compat-bar-track {
+    height: 4px;
+    background: #222;
+    border-radius: 2px;
+  }
+
+  .compat-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #F5A623, #E8832A);
+    border-radius: 2px;
+  }
+
+  /* Progress indicator */
+  .progress {
+    position: fixed;
+    bottom: 30px;
+    right: 40px;
+    font-size: 14px;
+    font-weight: 300;
+    color: #333;
+    z-index: 100;
+  }
+
+  /* Section label */
+  .section-label {
+    position: absolute;
+    top: 40px;
+    left: 80px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Title -->
+<div class="slide active title-slide" id="s1">
+  <div class="logo">You Let</div>
+  <div class="tagline">The OS for Human Relationships</div>
+  <div class="founder">Wataru Kondo</div>
+</div>
+
+<!-- Slide 2: Problem -->
+<div class="slide" id="s2">
+  <div class="section-label">Problem</div>
+  <div class="hero-text" style="font-size:100px;">
+    SNS is no longer<br>about relationships.
+  </div>
+  <div class="subtitle">Comparison. Performance. Short-form addiction.</div>
+</div>
+
+<!-- Slide 3: Why Now -->
+<div class="slide" id="s3">
+  <div class="section-label">Why Now</div>
+  <div class="large-number">78<span class="accent">%</span></div>
+  <div class="body-text" style="margin-top:24px; font-size:40px;">
+    of students are tired of social media.
+  </div>
+  <div class="small-text" style="margin-top:40px;">
+    700 interviews around Palo Alto
+  </div>
+</div>
+
+<!-- Slide 4: Insight -->
+<div class="slide" id="s4">
+  <div class="medium-text" style="max-width: 900px;">
+    AI is optimizing for<br>
+    <span class="dim">content consumption</span>,<br>
+    not <span class="accent">human connection</span>.
+  </div>
+</div>
+
+<!-- Slide 5: Product -->
+<div class="slide" id="s5">
+  <div class="section-label">Product</div>
+  <div class="hero-text" style="font-size:88px; margin-bottom: 48px;">
+    AI for Humanity.
+  </div>
+  <ul class="bullet-list">
+    <li>AI character generated for each user</li>
+    <li>Camera roll & signal analysis</li>
+    <li>Compatibility diagnosis</li>
+    <li>Relationship-aware AI consultation</li>
+  </ul>
+</div>
+
+<!-- Slide 6: Differentiation -->
+<div class="slide" id="s6">
+  <div class="section-label">Differentiation</div>
+  <div class="comparison">
+    <div class="side">
+      <div class="side-title">Other SNS</div>
+      <ul>
+        <li>Follows</li>
+        <li>Likes</li>
+        <li>Comments</li>
+        <li>Views</li>
+      </ul>
+    </div>
+    <div class="divider-line"></div>
+    <div class="side">
+      <div class="side-title accent-title">You Let</div>
+      <ul>
+        <li>Compatibility</li>
+        <li>Shared context</li>
+        <li>Relationship history</li>
+        <li>Emotions & timing</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Slide 7: Traction -->
+<div class="slide" id="s7">
+  <div class="section-label">Traction</div>
+  <div class="large-number">620</div>
+  <div class="subtitle">beta users centered around Stanford</div>
+</div>
+
+<!-- Slide 8: Vision -->
+<div class="slide" id="s8">
+  <div class="section-label">Vision</div>
+  <div class="vision-stack">
+    <div class="vision-layer top">Relational Intelligence Layer</div>
+    <div class="vision-layer mid">Romance &middot; Friendship &middot; Teams &middot; Community &middot; Hiring</div>
+    <div class="vision-layer bottom">AI Application Layer &mdash; You Let</div>
+  </div>
+  <div class="vision-label" style="margin-top:48px;">Starting as an app. Becoming infrastructure.</div>
+</div>
+
+<!-- Slide 9: Team -->
+<div class="slide" id="s9">
+  <div class="section-label">Team</div>
+  <div class="team-grid">
+    <div class="team-member">
+      <div class="team-avatar">W</div>
+      <div class="team-name">Wataru Kondo</div>
+      <div class="team-role">CEO / Product</div>
+      <div class="team-why">21. Japan → Silicon Valley.<br>Building for human connection.</div>
+    </div>
+    <div class="team-member">
+      <div class="team-avatar">?</div>
+      <div class="team-name">Co-founder</div>
+      <div class="team-role">Engineering</div>
+      <div class="team-why"></div>
+    </div>
+    <div class="team-member">
+      <div class="team-avatar">?</div>
+      <div class="team-name">Co-founder</div>
+      <div class="team-role">Design</div>
+      <div class="team-why"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Slide 10: Closing -->
+<div class="slide" id="s10">
+  <div class="hero-text" style="font-size: 80px; font-weight: 300; letter-spacing: -1px;">
+    AI that deepens<br>human relationships.
+  </div>
+  <div style="margin-top: 60px;">
+    <div class="logo" style="font-size: 64px; font-weight: 900; letter-spacing: -2px;">You Let</div>
+  </div>
+</div>
+
+<!-- Demo Slide 1: Character Gen + Self Analysis -->
+<div class="slide" id="s11">
+  <div class="section-label">Demo</div>
+  <div class="medium-text" style="font-size:44px; margin-bottom:40px;">AI Character & Self Analysis</div>
+  <div class="demo-container">
+    <!-- iPhone 1: Character Generation -->
+    <div>
+      <div class="iphone">
+        <div class="notch"></div>
+        <div class="screen char-gen">
+          <div class="screen-title">Your AI Character</div>
+          <div class="avatar-circle">🌟</div>
+          <div class="gen-text">Generating your character<br>from your daily signals...</div>
+          <div class="gen-bar"><div class="gen-bar-fill"></div></div>
+          <div class="trait-tags">
+            <span class="tag">Creative</span>
+            <span class="tag">Night owl</span>
+            <span class="tag">Foodie</span>
+            <span class="tag">Music lover</span>
+            <span class="tag">Introvert</span>
+          </div>
+          <div class="gen-text" style="margin-top:14px; color:#F5A623; font-weight:600;">
+            Personality: INFJ type
+          </div>
+          <div class="gen-text" style="margin-top:6px;">
+            "You value deep 1-on-1<br>connections over large groups"
+          </div>
+        </div>
+      </div>
+      <div class="iphone-label">Character Generation</div>
+    </div>
+    <!-- iPhone 2: Self Analysis -->
+    <div>
+      <div class="iphone">
+        <div class="notch"></div>
+        <div class="screen self-analysis">
+          <div class="screen-title">Self Analysis</div>
+          <div class="radar-placeholder">
+            <div class="radar-ring"></div>
+            <div class="radar-ring"></div>
+            <div class="radar-ring"></div>
+            <div class="radar-shape"></div>
+          </div>
+          <div class="stat-row"><span>Openness</span><span class="stat-val">87%</span></div>
+          <div class="stat-row"><span>Empathy</span><span class="stat-val">92%</span></div>
+          <div class="stat-row"><span>Energy</span><span class="stat-val">65%</span></div>
+          <div class="stat-row"><span>Social Style</span><span class="stat-val">Deep 1:1</span></div>
+          <div class="stat-row"><span>Communication</span><span class="stat-val">Listener</span></div>
+          <div class="stat-row"><span>Interests</span><span class="stat-val">Art, Tech</span></div>
+        </div>
+      </div>
+      <div class="iphone-label">Self Analysis</div>
+    </div>
+  </div>
+</div>
+
+<!-- Demo Slide 2: Friends + Chat + Compatibility -->
+<div class="slide" id="s12">
+  <div class="section-label">Demo</div>
+  <div class="medium-text" style="font-size:44px; margin-bottom:40px;">Relationships & AI Consultation</div>
+  <div class="demo-container">
+    <!-- iPhone 1: Friends list -->
+    <div>
+      <div class="iphone">
+        <div class="notch"></div>
+        <div class="screen friends-screen">
+          <div class="screen-title">Friends</div>
+          <div class="friend-card">
+            <div class="friend-dot" style="background: linear-gradient(135deg, #E84393, #FD79A8);"></div>
+            <div class="friend-info"><div class="friend-name">Mia Chen</div><div class="friend-compat">Creative soul mate</div></div>
+            <div class="friend-score">94%</div>
+          </div>
+          <div class="friend-card">
+            <div class="friend-dot" style="background: linear-gradient(135deg, #6C5CE7, #A29BFE);"></div>
+            <div class="friend-info"><div class="friend-name">Jake Wilson</div><div class="friend-compat">Adventure buddy</div></div>
+            <div class="friend-score">87%</div>
+          </div>
+          <div class="friend-card">
+            <div class="friend-dot" style="background: linear-gradient(135deg, #00B894, #55EFC4);"></div>
+            <div class="friend-info"><div class="friend-name">Yuki Tanaka</div><div class="friend-compat">Deep thinker</div></div>
+            <div class="friend-score">91%</div>
+          </div>
+          <div class="friend-card">
+            <div class="friend-dot" style="background: linear-gradient(135deg, #FDCB6E, #F39C12);"></div>
+            <div class="friend-info"><div class="friend-name">Sarah Kim</div><div class="friend-compat">Growth partner</div></div>
+            <div class="friend-score">82%</div>
+          </div>
+          <div class="friend-card">
+            <div class="friend-dot" style="background: linear-gradient(135deg, #74B9FF, #0984E3);"></div>
+            <div class="friend-info"><div class="friend-name">Leo Park</div><div class="friend-compat">Music twin</div></div>
+            <div class="friend-score">79%</div>
+          </div>
+        </div>
+      </div>
+      <div class="iphone-label">Friends</div>
+    </div>
+    <!-- iPhone 2: Chat -->
+    <div>
+      <div class="iphone">
+        <div class="notch"></div>
+        <div class="screen chat-screen">
+          <div class="screen-title">Ask Your AI</div>
+          <div class="messages">
+            <div class="chat-bubble user">Miaに久しぶりに連絡したいんだけど、自然かな？</div>
+            <div class="chat-bubble ai">Miaは最近、新しいアート作品に取り組んでいるみたい。あなたも先週カメラを始めたよね。そこから話を広げると自然だと思うよ。</div>
+            <div class="chat-bubble user">何て送ればいい？</div>
+            <div class="chat-bubble ai">「最近カメラ始めたんだけど、Miaの作品からインスピレーションもらいたい！今度見せて？」とかどう？二人の共通点を活かした自然な入り方だよ。</div>
+          </div>
+          <div class="chat-input">Ask about your relationships...</div>
+        </div>
+      </div>
+      <div class="iphone-label">AI Consultation</div>
+    </div>
+    <!-- iPhone 3: Compatibility -->
+    <div>
+      <div class="iphone">
+        <div class="notch"></div>
+        <div class="screen compat-screen">
+          <div class="screen-title">Compatibility</div>
+          <div class="compat-header">
+            <div class="compat-dot" style="width:36px;height:36px;background:linear-gradient(135deg,#F5A623,#E8832A);border-radius:50%;"></div>
+            <div class="compat-heart">♡</div>
+            <div class="compat-dot" style="width:36px;height:36px;background:linear-gradient(135deg,#E84393,#FD79A8);border-radius:50%;"></div>
+          </div>
+          <div class="compat-score-big">94%</div>
+          <div class="compat-label-small">Compatibility Score</div>
+          <div class="compat-bar-section">
+            <div class="compat-bar-label"><span>Values</span><span style="color:#F5A623">96%</span></div>
+            <div class="compat-bar-track"><div class="compat-bar-fill" style="width:96%"></div></div>
+          </div>
+          <div class="compat-bar-section">
+            <div class="compat-bar-label"><span>Interests</span><span style="color:#F5A623">91%</span></div>
+            <div class="compat-bar-track"><div class="compat-bar-fill" style="width:91%"></div></div>
+          </div>
+          <div class="compat-bar-section">
+            <div class="compat-bar-label"><span>Communication</span><span style="color:#F5A623">88%</span></div>
+            <div class="compat-bar-track"><div class="compat-bar-fill" style="width:88%"></div></div>
+          </div>
+          <div class="compat-bar-section">
+            <div class="compat-bar-label"><span>Energy Level</span><span style="color:#F5A623">72%</span></div>
+            <div class="compat-bar-track"><div class="compat-bar-fill" style="width:72%"></div></div>
+          </div>
+          <div style="font-size:9px;color:#888;text-align:center;margin-top:8px;line-height:1.5;">
+            "You both value authenticity<br>and creative expression"
+          </div>
+        </div>
+      </div>
+      <div class="iphone-label">Compatibility</div>
+    </div>
+  </div>
+</div>
+
+<!-- Progress indicator -->
+<div class="progress" id="progress">1 / 12</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  const progress = document.getElementById('progress');
+
+  function showSlide(n) {
+    slides[current].classList.remove('active');
+    current = (n + total) % total;
+    slides[current].classList.add('active');
+    progress.textContent = (current + 1) + ' / ' + total;
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      e.preventDefault();
+      showSlide(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      showSlide(current - 1);
+    }
+  });
+
+  // Touch support
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+      diff > 0 ? showSlide(current + 1) : showSlide(current - 1);
+    }
+  });
+
+  // Click to advance
+  document.addEventListener('click', () => showSlide(current + 1));
+</script>
+
+</body>
+</html>
